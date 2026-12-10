@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: corpu-api
+
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5437}/${DB_NAME:corpu_db}
+    username: ${DB_USERNAME:corpu}
+    password: ${DB_PASSWORD:corpu}
+    driver-class-name: org.postgresql.Driver
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6380}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+server:
+  port: ${SERVER_PORT:2629}
+
+management:
+    endpoints:
+      web:
+        exposure:
+          include: "health,info"

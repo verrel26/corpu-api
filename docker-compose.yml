@@ -1,0 +1,26 @@
+name: corpu-api
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: corpu-db
+    environment:
+      POSTGRES_USER: corpu
+      POSTGRES_PASSWORD: corpu
+      POSTGRES_DB: corpu_db
+    ports:
+      - "127.0.0.1:5437:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U corpu -d corpu_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+  redis:
+    image: redis:7-alpine
+    container_name: corpu-redis
+    ports:
+      - "6380:6379"
+volumes:
+  pgdata:
