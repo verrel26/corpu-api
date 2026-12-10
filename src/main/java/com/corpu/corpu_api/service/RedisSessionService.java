@@ -32,4 +32,9 @@ public class RedisSessionService {
     public void remove(String nip) {
         redis.opsForZSet().remove(KEY, nip);
     }
+
+    public boolean isActive(String nip) {
+        Double score = redis.opsForZSet().score(KEY, nip);
+        return score != null && score > Instant.now().toEpochMilli();
+    }
 }

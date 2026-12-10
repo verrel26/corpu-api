@@ -56,7 +56,6 @@ public class Employee {
     @Column(nullable = false)
     private Role role;
 
-    // Get
     public Long getId() {
         return id;
     }

@@ -17,7 +17,6 @@ public class AuditLog {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    // Field
     @Column(nullable = false, length = 100)
     private String entityName;
 
@@ -38,8 +37,6 @@ public class AuditLog {
 
     @Column(nullable = false)
     private LocalDateTime timestamp;
-
-    // Set
 
     public void setEntityName(String entityName) {
         this.entityName = entityName;

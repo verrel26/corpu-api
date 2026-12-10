@@ -43,4 +43,28 @@ public class Course {
     @Column(nullable = false, length = 100)
     private Integer validityMonths;
 
+    public Long getId() {
+        return id;
+    }
+
+    public String getCode() {
+        return code;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public Boolean getIsMandatory() {
+        return isMandatory;
+    }
+
+    public Integer getPassingScore() {
+        return passingScore;
+    }
+
+    public Integer getValidityMonths() {
+        return validityMonths;
+    }
+
 }
